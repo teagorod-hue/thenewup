@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewUp - Soluções Financeiras</title>
+    <script src="https://unpkg.com/react@17/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Arial+Black&display=swap');
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero-title {
+            font-family: 'Arial Black', Helvetica, sans-serif;
+            animation: fadeZoom 2s ease-in-out forwards;
+            opacity: 0;
+            transform: scale(0.8);
+            background: linear-gradient(90deg, #3b82f6, #facc15, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+    
+        @keyframes fadeZoom {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        function App() {
+            const [menuAberto, setMenuAberto] = React.useState(false);
+            const [servicoSelecionado, setServicoSelecionado] = React.useState(null);
+
+            const servicos = [
+                {
+                    id: 1,
+                    titulo: "Golpe do PIX",
+                    icone: "🛡️",
+                    descricao: "Caiu em um golpe envolvendo PIX? Nós te ajudamos a recuperar seu dinheiro!",
+                    detalhes: "A NewUp atua com base na falha de segurança dos bancos (Arts. 14 e 17 do CDC) e na Súmula 479 do STJ, que responsabiliza as instituições por fraudes.\n\nO serviço visa demonstrar que o banco receptor falhou ao permitir uma conta fraudulenta. A NewUp orienta sobre o Mecanismo Especial de Devolução (MED) do Banco Central e, caso este falhe, cuida de todo o processo para buscar a restituição integral do valor (dano material) e uma compensação por danos morais.",
+                    cor: "from-blue-500 to-blue-700"
+                },
+                {
+                    id: 2,
+                    titulo: "Voos Atrasados",
+                    icone: "✈️",
+                    descricao: "Seu voo atrasou? Você pode ter direito a até R$ 10.000 de indenização!",
+                    detalhes: "Para voos domésticos ou internacionais, a NewUp baseia sua atuação na Resolução 400 da ANAC e no Código de Defesa do Consumidor.\n\nAtrasos (especialmente superiores a 4 horas) ou a falha da companhia em prestar a devida assistência material (alimentação, acomodação) configuram falha no serviço. A NewUp busca a reparação por danos morais e materiais decorrentes desse transtorno, e o cliente pode receber até R$ 10.000,00 de indenização.",
+                    cor: "from-yellow-500 to-yellow-600"
+                },
+                {
+                    id: 3,
+                    titulo: "Financiamento Atrasado",
+                    icone: "🚗",
+                    descricao: "Financiamento do carro atrasado? Compramos seu veículo e quitamos sua dívida!",
+                    detalhes: "Evite a apreensão do seu veículo! Compramos carros com financiamento em atraso, assumimos a dívida com contrato em cartório. Dê adeus às parcelas e volte a dormir tranquilo!",
+                    cor: "from-green-500 to-green-600"
+                }
+            ];
+
+            const depoimentos = [
+                {
+                    nome: "Roberta Trindade",
+                    servico: "Golpe do PIX",
+                    foto: "https://cdn.abacus.ai/images/cf2f94d0-aab4-4b17-ad92-90ac39b704e9.png",
+                    texto: "Nem sabia que eu tinha esse direito de conseguir ressarcir o que perdi! Vocês me ajudaram demais, recuperei meu dinheiro e ainda aprendi a não cair em golpes novamente 😄",
+                    estrelas: 5
+                },
+                {
+                    nome: "Alice Reis",
+                    servico: "Voos Atrasados",
+                    foto: "https://cdn.abacus.ai/images/418ad98d-4312-49d2-87f8-1427198476f6.png",
+                    texto: "Perdi 1 dia de hospedagem em um resort que paguei os olhos da cara, mas com vocês pude receber um valor maior do que paguei na viagem toda, muuuuito obrigado!",
+                    estrelas: 5
+                },
+                {
+                    nome: "Gabriel Góes",
+                    servico: "Financiamento Atrasado",
+                    foto: "https://cdn.abacus.ai/images/65cd2562-1781-4056-bb29-3a5c256fbdc0.png",
+                    texto: "Consegui me livrar da dívida absurda e sair da situação em que eu estava. Quando me informaram que iam dar baixa no gravame nem acreditei! O valor que me pagaram tô guardando para comprar um carro à vista, financiamento NUNCA MAIS! Obrigado gente!",
+                    estrelas: 5
+                }
+            ];
+
+            const scrollParaSecao = (id) => {
+                document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+                setMenuAberto(false);
+            };
+
+            const abrirWhatsApp = () => {
+                window.open('https://api.whatsapp.com/send/?phone=5521973733400&text&type=phone_number&app_absent=0', '_blank');
+            };
+
+            return (
+                <div className="min-h-screen bg-gray-900">
+                    {/* Botão Flutuante WhatsApp */}
+                    <button
+                        onClick={abrirWhatsApp}
+                        className="fixed bottom-6 right-6 bg-green-500 text-white w-16 h-16 rounded-full shadow-2xl hover:bg-green-600 transform hover:scale-110 transition z-50 flex items-center justify-center"
+                        style={{ animation: 'pulse 2s infinite' }}
+                    >
+                        <span className="text-4xl">💬</span>
+                    </button>
+
+                    {/* Header/Navbar */}
+                    <nav className="bg-gray-900 shadow-lg fixed w-full top-0 z-40 border-b border-blue-500">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex justify-between items-center h-20">
+                                <div className="flex items-center">
+                                    <div className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-yellow-400 to-green-400 hero-title mb-6">
+                                        NewUp
+                                    </div>
+                                    <div className="ml-3 text-sm text-gray-400">
+                                        Soluções Financeiras
+                                    </div>
+                                </div>
+                                
+                                {/* Menu Desktop */}
+                                <div className="hidden md:flex space-x-8">
+                                    <button onClick={() => scrollParaSecao('home')} className="text-gray-300 hover:text-yellow-400 font-medium transition">
+                                        Início
+                                    </button>
+                                    <button onClick={() => scrollParaSecao('servicos')} className="text-gray-300 hover:text-yellow-400 font-medium transition">
+                                        Serviços
+                                    </button>
+                                    <button onClick={() => scrollParaSecao('depoimentos')} className="text-gray-300 hover:text-yellow-400 font-medium transition">
+                                        Depoimentos
+                                    </button>
+                                    <button onClick={() => scrollParaSecao('contato')} className="text-gray-300 hover:text-yellow-400 font-medium transition">
+                                        Contato
+                                    </button>
+                                </div>
+
+                                {/* Botão Menu Mobile */}
+                                <button 
+                                    onClick={() => setMenuAberto(!menuAberto)}
+                                    className="md:hidden text-yellow-400"
+                                >
+                                    <span className="text-2xl">{menuAberto ? '✖️' : '☰'}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </nav>
+
+                    {/* Hero Section */}
+                    <section id="home" className="pt-32 pb-20 px-4 bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 relative overflow-hidden">
+                        <div className="absolute inset-0 opacity-20">
+                            <div className="absolute top-20 left-10 w-72 h-72 bg-blue-500 rounded-full filter blur-3xl"></div>
+                            <div className="absolute bottom-20 right-10 w-96 h-96 bg-yellow-500 rounded-full filter blur-3xl"></div>
+                            <div className="absolute top-1/2 left-1/2 w-80 h-80 bg-green-500 rounded-full filter blur-3xl"></div>
+                        </div>
+                        
+                        <div className="max-w-7xl mx-auto text-center relative z-10">
+                            <h1 className="hero-title text-6xl md:text-8xl font-bold mb-2">
+                                NewUp
+                            </h1>
+                            <p className="text-2xl md:text-4xl text-yellow-400 mb-4 font-light">
+                                Soluções Financeiras
+                            </p>
+                            <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto">
+                                Transformamos seus problemas financeiros em soluções reais.
+                            </p>
+                            <button 
+                                onClick={() => scrollParaSecao('servicos')}
+                                className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-gray-900 px-8 py-4 rounded-full text-lg font-bold hover:from-yellow-400 hover:to-yellow-500 transform hover:scale-105 transition shadow-2xl"
+                            >
+                                Conheça Nossos Serviços
+                            </button>
+                        </div>
+                    </section>
+
+                    {/* Seção de Serviços */}
+                    <section id="servicos" className="py-20 px-4 bg-gray-800">
+                        <div className="max-w-7xl mx-auto">
+                            <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 text-white">
+                                Nossos Serviços
+                            </h2>
+                            <p className="text-center text-gray-400 mb-16 text-lg">
+                                Escolha a solução ideal para o seu problema
+                            </p>
+
+                            <div className="grid md:grid-cols-3 gap-8">
+                                {servicos.map((servico) => (
+                                    <div 
+                                        key={servico.id}
+                                        className="bg-gray-900 rounded-2xl shadow-xl overflow-hidden transform hover:scale-105 transition cursor-pointer border border-gray-700 hover:border-yellow-500"
+                                        onClick={() => setServicoSelecionado(servico)}
+                                    >
+                                        <div className={`h-3 bg-gradient-to-r ${servico.cor}`}></div>
+                                        <div className="p-8">
+                                            <div className="text-6xl mb-4 text-center">{servico.icone}</div>
+                                            <h3 className="text-2xl font-bold mb-4 text-white text-center">
+                                                {servico.titulo}
+                                            </h3>
+                                            <p className="text-gray-400 mb-6 text-center">
+                                                {servico.descricao}
+                                            </p>
+                                            <button className={`w-full bg-gradient-to-r ${servico.cor} text-white py-3 rounded-lg font-semibold hover:opacity-90 transition`}>
+                                                Saiba Mais
+                                            </button>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Modal de Detalhes do Serviço */}
+                    {servicoSelecionado && (
+                        <div 
+                            className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 p-4"
+                            onClick={() => setServicoSelecionado(null)}
+                        >
+                            <div 
+                                className="bg-gray-900 border border-yellow-500 rounded-2xl max-w-2xl w-full p-8 relative max-h-[90vh] overflow-y-auto"
+                                onClick={(e) => e.stopPropagation()}
+                            >
+                                <button 
+                                    onClick={() => setServicoSelecionado(null)}
+                                    className="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl"
+                                >
+                                    <span>✖️</span>
+                                </button>
+                                
+                                <div className="text-6xl mb-4 text-center">{servicoSelecionado.icone}</div>
+                                <h3 className="text-3xl font-bold mb-4 text-white text-center">
+                                    {servicoSelecionado.titulo}
+                                </h3>
+                                <p className="text-gray-300 mb-6 text-lg leading-relaxed" style={{whiteSpace: 'pre-line'}}>
+                                    {servicoSelecionado.detalhes}
+                                </p>
+                                <button 
+                                    onClick={abrirWhatsApp}
+                                    className={`w-full bg-gradient-to-r ${servicoSelecionado.cor} text-white py-4 rounded-lg font-bold text-lg hover:opacity-90 transition`}
+                                >
+                                    Quero Contratar Este Serviço
+                                </button>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Seção Por Que Escolher a NewUp */}
+                    <section className="py-20 px-4 bg-gray-900">
+                        <div className="max-w-7xl mx-auto">
+                            <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-white">
+                                Por Que Escolher a NewUp?
+                            </h2>
+                            
+                            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                                <div className="text-center bg-gray-800 p-6 rounded-xl border border-blue-500">
+                                    <div className="bg-blue-900 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <span className="text-4xl">🛡️</span>
+                                    </div>
+                                    <h3 className="text-xl font-bold mb-2 text-white">Segurança</h3>
+                                    <p className="text-gray-400">Contratos reconhecidos em cartório</p>
+                                </div>
+
+                                <div className="text-center bg-gray-800 p-6 rounded-xl border border-green-500">
+                                    <div className="bg-green-900 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <span className="text-4xl">✅</span>
+                                    </div>
+                                    <h3 className="text-xl font-bold mb-2 text-white">Eficiência</h3>
+                                    <p className="text-gray-400">Soluções rápidas e eficazes</p>
+                                </div>
+
+                                <div className="text-center bg-gray-800 p-6 rounded-xl border border-yellow-500">
+                                    <div className="bg-yellow-900 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <span className="text-4xl">👥</span>
+                                    </div>
+                                    <h3 className="text-xl font-bold mb-2 text-white">Especialistas</h3>
+                                    <p className="text-gray-400">Equipe qualificada e experiente</p>
+                                </div>
+
+                                <div className="text-center bg-gray-800 p-6 rounded-xl border border-blue-500">
+                                    <div className="bg-blue-900 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <span className="text-4xl">❤️</span>
+                                    </div>
+                                    <h3 className="text-xl font-bold mb-2 text-white">Compromisso</h3>
+                                    <p className="text-gray-400">Seu problema é nossa prioridade</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Seção de Depoimentos */}
+                    <section id="depoimentos" className="py-20 px-4 bg-gray-800">
+                        <div className="max-w-7xl mx-auto">
+                            <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 text-white">
+                                O Que Nossos Clientes Dizem
+                            </h2>
+                            <p className="text-center text-gray-400 mb-16 text-lg">
+                                Histórias reais de pessoas que transformaram suas vidas com a NewUp
+                            </p>
+
+                            <div className="grid md:grid-cols-3 gap-8">
+                                {depoimentos.map((depoimento, index) => (
+                                    <div 
+                                        key={index}
+                                        className="bg-gray-900 rounded-2xl p-8 shadow-xl border border-yellow-500 hover:border-yellow-400 transition"
+                                    >
+                                        <div className="flex items-center mb-4">
+                                            <img 
+                                                src={depoimento.foto} 
+                                                alt={depoimento.nome}
+                                                className="w-16 h-16 rounded-full object-cover mr-4 border-2 border-yellow-400"
+                                            />
+                                            <div>
+                                                <h4 className="text-xl font-bold text-white">{depoimento.nome}</h4>
+                                                <p className="text-sm text-yellow-400">{depoimento.servico}</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <div className="flex mb-4">
+                                            {[...Array(depoimento.estrelas)].map((_, i) => (
+                                                <span key={i} className="text-yellow-400 text-xl">⭐</span>
+                                            ))}
+                                        </div>
+                                        
+                                        <p className="text-gray-300 italic leading-relaxed">
+                                            "{depoimento.texto}"
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Seção de Contato */}
+                    <section id="contato" className="py-20 px-4 bg-gradient-to-br from-blue-900 via-gray-900 to-green-900">
+                        <div className="max-w-4xl mx-auto text-center">
+                            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
+                                Pronto Para Resolver Seu Problema?
+                            </h2>
+                            <p className="text-xl text-gray-300 mb-12">
+                                Entre em contato conosco agora e descubra como podemos ajudar você!
+                            </p>
+                            
+                            <div className="bg-gray-900 border border-yellow-500 rounded-2xl p-8 shadow-2xl">
+                                <div className="grid md:grid-cols-2 gap-6 mb-8">
+                                    <div className="flex items-center justify-center space-x-3 bg-gray-800 p-4 rounded-lg border border-blue-500">
+                                        <span className="text-3xl">📞</span>
+                                        <div className="text-left">
+                                            <p className="text-sm text-gray-400">Telefone</p>
+                                            <p className="font-bold text-white">(21) 97373-3400</p>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex items-center justify-center space-x-3 bg-gray-800 p-4 rounded-lg border border-blue-500">
+                                        <span className="text-3xl">📧</span>
+                                        <div className="text-left">
+                                            <p className="text-sm text-gray-400">E-mail</p>
+                                            <p className="font-bold text-white">newuprecfin@gmail.com</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                                    <button 
+                                        onClick={abrirWhatsApp}
+                                        className="bg-green-500 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-green-600 transition flex items-center justify-center space-x-2"
+                                    >
+                                        <span className="text-2xl">💬</span>
+                                        <span>Falar no WhatsApp</span>
+                                    </button>
+                                    
+                                    <button 
+                                        onClick={abrirWhatsApp}
+                                        className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-gray-900 px-8 py-4 rounded-lg font-bold text-lg hover:from-yellow-400 hover:to-yellow-500 transition"
+                                    >
+                                        Solicitar Orçamento
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Footer */}
+                    <footer className="bg-gray-900 text-white py-12 px-4 border-t border-blue-500">
+                        <div className="max-w-7xl mx-auto text-center">
+                            <div className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-yellow-400 to-green-400 mb-2">
+                                NewUp
+                            </div>
+                            <p className="text-gray-400 mb-4">Soluções Financeiras</p>
+                            <p className="text-xl text-yellow-400 font-semibold mb-6">NewUp, Você mais tranquilo!</p>
+                            
+                            <div className="flex justify-center space-x-6 mb-6">
+                                <a href="https://www.instagram.com/thenewup/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-yellow-400 transition text-3xl" title="Instagram">
+                                    📷
+                                </a>
+                                <a href="https://www.facebook.com/anewup" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-yellow-400 transition text-3xl" title="Facebook">
+                                    📘
+                                </a>
+                            </div>
+                            
+                            <p className="text-gray-500 text-sm">
+                                © 2025 NewUp - Todos os direitos reservados
+                            </p>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
